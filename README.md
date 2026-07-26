@@ -14,7 +14,7 @@ Instead of relying on brittle, hardcoded static IP addresses, this pipeline leve
 
 ## 📸 Deployment Proof & Verification
 
-<img src="./ADeveloper.png" width="800">
+<img src="./ADeveloper.gif" width="800">
 
 ### 1. Live AWS Infrastructure
 The EC2 instance running live on AWS, correctly stamped with the custom resource tags used by the dynamic inventory tracker.
