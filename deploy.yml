@@ -1,0 +1,38 @@
+---
+- name: Configure Production Web Servers
+  hosts: role_webserver  # Targets the dynamic AWS group automatically
+  gather_facts: true
+  become: true           # Runs tasks with administrative sudo root privileges
+
+  tasks:
+    - name: Ensure Nginx package is installed
+      dnf:
+        name: nginx
+        state: present
+
+    - name: Deploy custom web landing page
+      copy:
+        dest: /usr/share/nginx/html/index.html
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Automation Complete</title>
+            <style>
+              body { font-family: sans-serif; text-align: center; margin-top: 100px; background-color: #f4f6f9; }
+              h1 { color: #232f3e; }
+              .badge { background: #ff9900; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; }
+            </style>
+          </head>
+          <body>
+            <h1>Hello World!</h1>
+            <p>This Amazon Linux server was built by <b>Terraform</b> and configured by <b>Ansible</b>.</p>
+            <span class="badge">Red Seal Artisan Cloud Pipeline Live</span>
+          </body>
+          </html>
+
+    - name: Ensure Nginx service is running and enabled on boot
+      service:
+        name: nginx
+        state: started
+        enabled: yes
